@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span>Lizal</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link" data-section="home">Home</a>
+            <a href="./fullstack.html" class="nav-link" data-section="Full-Stack">Full Stack</a>
+            <a href="./html.html" class="nav-link" data-section="HTML">HTML</a>
+            <a href="./css.html" class="nav-link" data-section="CSS">CSS</a>
+            <a href="./js.html" class="nav-link" data-section="JavaScript">JAVASCRIPT</a>
+              <a href="./bootstrap.html" class="nav-link" data-section="bootstrap">BOOTSTRAP</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+<main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h2>HTML - Semantic Structure</h2>
+                <p class="lead">HTML provides the foundation and semantic structure for web content, ensuring accessibility and meaning. . It tells the browser what to render, that is headings, paragraphs, images, links and tables, and forms, but does nothing with the questions of styling (that falls under the jurisdiction of CSS) and interactivity (that falls under the jurisdiction of JavaScript). The universality of HTML document is that it begins with the two parts that are not identical, and they are: the head which includes metadata such as title and linking the stylesheets and the body which contains visible information. </p>
+            </div>
+        </section>
+
+        <section class="semantic-demo">
+            <div class="container">
+                <h3>Semantic HTML Elements</h3>
+                <p>This page demonstrates proper semantic HTML structure using elements like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>.</p>
+                
+                <article class="semantic-example">
+                    <header>
+                        <h4>Article Example</h4>
+                        <p class="meta">Published on <time datetime="2025-01-02">January 2, 2025</time></p>
+                    </header>
+                    <p>This is an example of an <code>&lt;article&gt;</code> element with its own <code>&lt;header&gt;</code>. Articles are self-contained pieces of content that could be distributed independently.</p>
+                    <footer>
+                        <p>Tags: <span class="tag">HTML</span>, <span class="tag">Semantics</span></p>
+                    </footer>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <h3>Accessible Contact Form</h3>
+                <p>This form demonstrates HTML accessibility best practices with proper labels, validation, and ARIA attributes.</p>
+                
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required 
+                               aria-describedby="name-error" 
+                               placeholder="Enter your full name">
+                        <div id="name-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required 
+                               aria-describedby="email-error"
+                               placeholder="your.email@example.com">
+                        <div id="email-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" aria-describedby="subject-help">
+                            <option value="">Select a topic</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="project">Project Discussion</option>
+                            <option value="collaboration">Collaboration</option>
+                        </select>
+                        <div id="subject-help" class="help-text">Choose the most relevant topic</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required 
+                                  aria-describedby="message-error"
+                                  placeholder="Tell me about your project or inquiry..."></textarea>
+                        <div id="message-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <fieldset>
+                            <legend>Contact Preferences</legend>
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="newsletter" value="yes">
+                                    Subscribe to newsletter
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="updates" value="yes">
+                                    Get project updates
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+
+                <div class="form-explanation">
+                    <h4>Accessibility Features Used:</h4>
+                    <ul>
+                        <li><strong>Labels:</strong> All inputs have explicit labels using <code>for</code> attributes</li>
+                        <li><strong>ARIA:</strong> <code>aria-describedby</code> links error messages and help text</li>
+                        <li><strong>Validation:</strong> HTML5 validation with custom error messages</li>
+                        <li><strong>Fieldset/Legend:</strong> Groups related form controls semantically</li>
+                        <li><strong>Required fields:</strong> Marked with asterisks and <code>required</code> attribute</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="container">
+                <h3>Accessible Data Table</h3>
+                <p>This table demonstrates proper HTML table structure with caption, scope attributes, and semantic markup.</p>
+                
+                <table class="data-table">
+                    <caption>Web Technologies Comparison - Features and Browser Support</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Technology</th>
+                            <th scope="col">Primary Use</th>
+                            <th scope="col">Learning Difficulty</th>
+                            <th scope="col">Browser Support</th>
+                            <th scope="col">Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">HTML5</th>
+                            <td>Structure & Content</td>
+                            <td>Beginner</td>
+                            <td>Excellent</td>
+                            <td>Fast</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CSS3</th>
+                            <td>Styling & Layout</td>
+                            <td>Intermediate</td>
+                            <td>Excellent</td>
+                            <td>Fast</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">JavaScript</th>
+                            <td>Interactivity & Logic</td>
+                            <td>Intermediate</td>
+                            <td>Universal</td>
+                            <td>Variable</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Bootstrap</th>
+                            <td>UI Framework</td>
+                            <td>Beginner</td>
+                            <td>Excellent</td>
+                            <td>Good</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">React</th>
+                            <td>UI Components</td>
+                            <td>Advanced</td>
+                            <td>Excellent</td>
+                            <td>Very Good</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="table-explanation">
+                    <h4>Table Accessibility Features:</h4>
+                    <ul>
+                        <li><strong>Caption:</strong> Describes the table's content and purpose</li>
+                        <li><strong>Scope attributes:</strong> <code>scope="col"</code> and <code>scope="row"</code> clarify header relationships</li>
+                        <li><strong>Semantic markup:</strong> <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code></li>
+                        <li><strong>Row headers:</strong> First column uses <code>&lt;th scope="row"&gt;</code> for technology names</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; All © right reserved @ 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Basic form validation
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            let hasErrors = false;
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            
+            // Validate name
+            if (!name) {
+                document.getElementById('name-error').textContent = 'Name is required';
+                hasErrors = true;
+            }
+            
+            // Validate email
+            if (!email) {
+                document.getElementById('email-error').textContent = 'Email is required';
+                hasErrors = true;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('email-error').textContent = 'Please enter a valid email address';
+                hasErrors = true;
+            }
+            
+            // Validate message
+            if (!message) {
+                document.getElementById('message-error').textContent = 'Message is required';
+                hasErrors = true;
+            }
+            
+            if (!hasErrors) {
+                alert('Form submitted successfully! (This is just a demo)');
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>

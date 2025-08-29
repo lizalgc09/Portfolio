@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span>Lizal</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link" data-section="home">Home</a>
+            <a href="./fullstack.html" class="nav-link" data-section="Full-Stack">Full Stack</a>
+            <a href="./html.html" class="nav-link" data-section="HTML">HTML</a>
+            <a href="./css.html" class="nav-link" data-section="CSS">CSS</a>
+            <a href="./js.html" class="nav-link" data-section="JavaScript">JAVASCRIPT</a>
+              <a href="./bootstrap.html" class="nav-link" data-section="bootstrap">BOOTSTRAP</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+<main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <h2>What is Full-Stack Development?</h2>
+                <p class="lead">Full-stack development involves working with both front-end (client-side) and back-end (server-side) technologies to create complete web applications. . The former provides the markup, the latter styles the markup, and the latter adds interactivity to the user interface. They can use frameworks like Bootstrap and React to make the application more responsive and visually appealing. The server-side of the application is known as the back end. It is responsible for logic, processing, and the interactions between the front-end and the database.</p>
+            </div>
+        </section>
+        <section class="architecture-section">
+            <div class="container">
+                <h3>Full-Stack Architecture</h3>
+                <div class="architecture-diagram">
+                    <div class="layer frontend">
+                        <h4>Frontend</h4>
+                        <p>HTML, CSS, JavaScript</p>
+                        <small>User Interface & Experience</small>
+                    </div>
+                    <div class="layer backend">
+                        <h4>Backend</h4>
+                        <p>Server, Database, APIs</p>
+                        <small>Business Logic & Data</small>
+                    </div>
+                    <div class="layer database">
+                        <h4>Database</h4>
+                        <p>Data Storage & Management</p>
+                        <small>Persistent Data Layer</small>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h4>How the layers work together:</h4>
+                    <ol>
+                        <li><strong>Frontend:</strong> Presents data to users and handles interactions</li>
+                        <li><strong>Backend:</strong> Processes requests, applies business logic, and manages data flow</li>
+                        <li><strong>Database:</strong> Stores and retrieves data securely and efficiently</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="api-demo-section">
+            <div class="container">
+                <h3>Mock API Flow Example</h3>
+                <p>This demonstrates how frontend JavaScript communicates with backend services:</p>
+                
+                <div class="code-demo">
+                    <button id="fetch-data-btn" class="btn btn-primary">Fetch User Data</button>
+                    <div id="api-result" class="api-result"></div>
+                </div>
+
+                <div class="code-explanation">
+                    <h4>Code Example:</h4>
+                    <pre><code>// Mock API function (simulates backend)
+function fetchUserData() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({
+                id: 1,
+                name: "Lizal G.C.",
+                email: "lizal47@gmail.com",
+                role: "Full-Stack Developer"
+            });
+        }, 1000);
+    });
+}
+
+// Frontend code calling the API
+async function loadUserProfile() {
+    try {
+        const userData = await fetchUserData();
+        displayUserProfile(userData);
+    } catch (error) {
+        console.error('Error loading user data:', error);
+    }
+}</code></pre>
+                    <p class="mt-2"><strong>How it works:</strong> The frontend makes an asynchronous request to the backend API, which processes the request and returns data. The frontend then updates the UI with the received data.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills-overview">
+            <div class="container">
+                <h3>Technologies Covered</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h4>HTML</h4>
+                        <p>Semantic markup, accessibility, and structure</p>
+                        <a href="html.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                    <div class="skill-card">
+                        <h4>CSS</h4>
+                        <p>Layout, styling, and responsive design</p>
+                        <a href="css.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                    <div class="skill-card">
+                        <h4>Bootstrap</h4>
+                        <p>Component library and grid system</p>
+                        <a href="bootstrap.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                    <div class="skill-card">
+                        <h4>JavaScript</h4>
+                        <p>Interactivity, APIs, and dynamic content</p>
+                        <a href="javascript.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; All © right reserved @ 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock API function
+        function fetchUserData() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({
+                        id: 1,
+                        name: "Lizal G.C.",
+                        email: "lizalgc47@gmail.com",
+                        role: "Full-Stack Developer",
+                        location: "Bharatpur 10, Chitwan",
+                        experience: "1+ years"
+                    });
+                }, 1000);
+            });
+        }
+
+        // Display user data
+        function displayUserProfile(userData) {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = `
+                <div class="user-profile">
+                    <h4>User Profile Loaded:</h4>
+                    <div class="user-details">
+                        <p><strong>Name:</strong> ${userData.name}</p>
+                        <p><strong>Email:</strong> ${userData.email}</p>
+                        <p><strong>Role:</strong> ${userData.role}</p>
+                        <p><strong>Location:</strong> ${userData.location}</p>
+                        <p><strong>Experience:</strong> ${userData.experience}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event listener for API demo
+        document.getElementById('fetch-data-btn').addEventListener('click', async () => {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '<div class="loading">Loading user data...</div>';
+            
+            try {
+                const userData = await fetchUserData();
+                displayUserProfile(userData);
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">Error loading user data</div>';
+            }
+        });
+    </script>
+</body>
+</html>

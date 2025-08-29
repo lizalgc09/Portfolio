@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVASCRIPT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span>Lizal</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link" data-section="home">Home</a>
+            <a href="./fullstack.html" class="nav-link" data-section="Full-Stack">Full Stack</a>
+            <a href="./html.html" class="nav-link" data-section="HTML">HTML</a>
+            <a href="./css.html" class="nav-link" data-section="CSS">CSS</a>
+            <a href="./js.html" class="nav-link" data-section="JavaScript">JAVASCRIPT</a>
+              <a href="./bootstrap.html" class="nav-link" data-section="bootstrap">BOOTSTRAP</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h2>JavaScript - Interactivity & Logic</h2>
+                <p class="lead">JavaScript brings websites to life with dynamic behavior, user interactions, and data manipulation. The JavaScript (JS) language is especially handy for adding an extra layer of interactivity, logic, and dynamic features to web pages which, alongside HTML and CSS, work together to create an all-encompassing web experience. Where HTML forms the basic structure and CSS takes care of the styling, JavaScript fills in with features like image sliders, form validation, dropdown menus, live updates, and interactive animations that make a website truly engaging.</p>
+            </div>
+        </section>
+
+        <!-- Theme Switcher -->
+        <section class="theme-section">
+            <div class="container">
+                <h3>Theme Switcher</h3>
+                <p>Toggle between light and dark themes. Your preference is saved to localStorage.</p>
+                
+                <div class="theme-controls">
+                    <button id="theme-toggle" class="btn btn-outline">
+                        <span id="theme-icon">🌙</span>
+                        <span id="theme-text">Switch to Dark Mode</span>
+                    </button>
+                    <div class="theme-status">
+                        Current theme: <span id="current-theme">Light</span>
+                    </div>
+                </div>
+                
+                <div class="code-explanation">
+                    <h4>How it works:</h4>
+                    <ul>
+                        <li>Uses <code>localStorage</code> to persist theme preference</li>
+                        <li>Adds/removes CSS classes to change appearance</li>
+                        <li>Updates button text and icon dynamically</li>
+                        <li>Applies theme on page load based on saved preference</li>
+                    </ul>
+                
+                    <details class="code-details">
+                        <summary>View Code</summary>
+                        <pre><code>function toggleTheme() {
+    const body = document.body;
+    const isDark = body.classList.contains('dark-theme');
+    
+    if (isDark) {
+        body.classList.remove('dark-theme');
+        localStorage.setItem('theme', 'light');
+        updateThemeUI('light');
+    } else {
+        body.classList.add('dark-theme');
+        localStorage.setItem('theme', 'dark');
+        updateThemeUI('dark');
+    }
+}</code></pre>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fetch Demo -->
+        <section class="fetch-section">
+            <div class="container">
+                <h3>Fetch API Demo</h3>
+                <p>Load project data from a JSON file and display it with search functionality.</p>
+                
+                <div class="fetch-controls">
+                    <button id="load-projects" class="btn btn-primary">Load Projects</button>
+                    <div class="search-container">
+                        <input type="text" id="project-search" placeholder="Search projects by title or tags..." class="search-input">
+                        <span class="search-count" id="search-count"></span>
+                    </div>
+                </div>
+                
+                <div id="projects-container" class="projects-container">
+                    <!-- Projects will be loaded here -->
+                </div>
+                
+                <div class="code-explanation">
+                    <h4>Features demonstrated:</h4>
+                    <ul>
+                        <li><strong>Fetch API:</strong> Loads data from projects.json file</li>
+                        <li><strong>Dynamic rendering:</strong> Creates HTML elements from JSON data</li>
+                        <li><strong>Real-time search:</strong> Filters projects as you type</li>
+                        <li><strong>Error handling:</strong> Shows appropriate messages if loading fails</li>
+                    </ul>
+                    
+                    <details class="code-details">
+                        <summary>View Fetch Code</summary>
+                        <pre><code>async function loadProjects() {
+    try {
+        const response = await fetch('projects.json');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const projects = await response.json();
+        displayProjects(projects);
+        setupSearch(projects);
+    } catch (error) {
+        console.error('Error loading projects:', error);
+        showError('Failed to load projects');
+    }
+}</code></pre>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Validation -->
+        <section class="validation-section">
+            <div class="container">
+                <h3>Form Validation</h3>
+                <p>Client-side form validation with real-time feedback and error messages.</p>
+                
+                <form id="demo-form" class="demo-form" novalidate>
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" required 
+                               minlength="3" maxlength="20"
+                               aria-describedby="username-error username-help">
+                        <div id="username-help" class="help-text">3-20 characters, letters and numbers only</div>
+                        <div id="username-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="demo-email">Email Address *</label>
+                        <input type="email" id="demo-email" name="email" required 
+                               aria-describedby="demo-email-error">
+                        <div id="demo-email-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" 
+                               pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                               placeholder="123-456-7890"
+                               aria-describedby="phone-error phone-help">
+                        <div id="phone-help" class="help-text">Format: 123-456-7890</div>
+                        <div id="phone-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required 
+                               minlength="8"
+                               aria-describedby="password-error password-help">
+                        <div id="password-help" class="help-text">Minimum 8 characters</div>
+                        <div id="password-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password *</label>
+                        <input type="password" id="confirm-password" name="confirmPassword" required 
+                               aria-describedby="confirm-password-error">
+                        <div id="confirm-password-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <fieldset>
+                            <legend>Account Type *</legend>
+                            <label class="radio-label">
+                                <input type="radio" name="accountType" value="personal" required>
+                                Personal
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="accountType" value="business" required>
+                                Business
+                            </label>
+                            <div id="account-type-error" class="error-message" role="alert"></div>
+                        </fieldset>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the Terms of Service *
+                        </label>
+                        <div id="terms-error" class="error-message" role="alert"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <button type="reset" class="btn btn-outline">Reset Form</button>
+                </form>
+
+                <div class="validation-explanation">
+                    <h4>Validation Features:</h4>
+                    <ul>
+                        <li><strong>Real-time validation:</strong> Checks input as you type (debounced)</li>
+                        <li><strong>Multiple rules:</strong> Required, length, format, and custom validations</li>
+                        <li><strong>Visual feedback:</strong> Input styling changes based on validation state</li>
+                        <li><strong>Accessibility:</strong> Error messages linked with ARIA attributes</li>
+                        <li><strong>Password matching:</strong> Confirms password fields match</li>
+                    </ul>
+                    
+                    <details class="code-details">
+                        <summary>View Validation Code</summary>
+                        <pre><code>function validateField(field) {
+    const value = field.value.trim();
+    const rules = getValidationRules(field);
+    
+    for (const rule of rules) {
+        if (!rule.test(value)) {
+            showError(field, rule.message);
+            return false;
+        }
+    }
+    
+    clearError(field);
+    return true;
+}</code></pre>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- JavaScript Concepts -->
+        <section class="concepts-section">
+            <div class="container">
+                <h3>JavaScript Concepts Demonstrated</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h4>Local Storage</h4>
+                        <p>Persisting user preferences and data in the browser</p>
+                        <code>localStorage.setItem('theme', 'dark')</code>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Async/Await</h4>
+                        <p>Modern asynchronous JavaScript for API calls</p>
+                        <code>const data = await fetch('api.json')</code>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Event Listeners</h4>
+                        <p>Responding to user interactions and form events</p>
+                        <code>button.addEventListener('click', handler)</code>
+                    </div>
+                    <div class="concept-card">
+                        <h4>DOM Manipulation</h4>
+                        <p>Creating and modifying HTML elements dynamically</p>
+                        <code>document.createElement('div')</code>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Form Validation</h4>
+                        <p>Client-side validation with custom error handling</p>
+                        <code>field.setCustomValidity(message)</code>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Array Methods</h4>
+                        <p>Filtering and mapping data for search functionality</p>
+                        <code>projects.filter(p => p.title.includes(term))</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; All © right reserved @ 2025</p>
+        </div>
+    </footer>
+</body>
+</html>

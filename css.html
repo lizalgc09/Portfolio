@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span>Lizal</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link" data-section="home">Home</a>
+            <a href="./fullstack.html" class="nav-link" data-section="Full-Stack">Full Stack</a>
+            <a href="./html.html" class="nav-link" data-section="HTML">HTML</a>
+            <a href="./css.html" class="nav-link" data-section="CSS">CSS</a>
+            <a href="./js.html" class="nav-link" data-section="JavaScript">JAVASCRIPT</a>
+              <a href="./bootstrap.html" class="nav-link" data-section="bootstrap">BOOTSTRAP</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h2>CSS - Styling & Layout</h2>
+                <p class="lead">CSS brings visual design to HTML, providing layout, colors, typography, and interactive states. CSS (cascading style sheets) is the language that controls the style and appearance of a webpage, and it goes along with HTML to make things more attractive to read. Whereas in HTML you are provided with the framework it is in CSS where you can dictate style and whereby you provide the definition of how things to be shaped like layouts, colors, fonts, backgrounds, spaces and even animations.</p>
+            </div>
+        </section>
+
+        <section class="color-palette-section">
+            <div class="container">
+                <h3>Color Palette System</h3>
+                <p>A consistent color system ensures visual harmony and accessibility across the site.</p>
+                
+                <div class="color-palette">
+                    <div class="color-group">
+                        <h4>Primary Colors</h4>
+                        <div class="color-swatches">
+                            <div class="color-swatch primary-50">
+                                <div class="color-sample"></div>
+                                <span>Primary 50</span>
+                                <code>#eff6ff</code>
+                            </div>
+                            <div class="color-swatch primary-500">
+                                <div class="color-sample"></div>
+                                <span>Primary 500</span>
+                                <code>#3b82f6</code>
+                            </div>
+                            <div class="color-swatch primary-900">
+                                <div class="color-sample"></div>
+                                <span>Primary 900</span>
+                                <code>#1e3a8a</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="color-group">
+                        <h4>Secondary Colors</h4>
+                        <div class="color-swatches">
+                            <div class="color-swatch secondary-50">
+                                <div class="color-sample"></div>
+                                <span>Secondary 50</span>
+                                <code>#f0fdf4</code>
+                            </div>
+                            <div class="color-swatch secondary-500">
+                                <div class="color-sample"></div>
+                                <span>Secondary 500</span>
+                                <code>#22c55e</code>
+                            </div>
+                            <div class="color-swatch secondary-900">
+                                <div class="color-sample"></div>
+                                <span>Secondary 900</span>
+                                <code>#14532d</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="color-group">
+                        <h4>Neutral Colors</h4>
+                        <div class="color-swatches">
+                            <div class="color-swatch neutral-50">
+                                <div class="color-sample"></div>
+                                <span>Neutral 50</span>
+                                <code>#f9fafb</code>
+                            </div>
+                            <div class="color-swatch neutral-500">
+                                <div class="color-sample"></div>
+                                <span>Neutral 500</span>
+                                <code>#6b7280</code>
+                            </div>
+                            <div class="color-swatch neutral-900">
+                                <div class="color-sample"></div>
+                                <span>Neutral 900</span>
+                                <code>#111827</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="typography-section">
+            <div class="container">
+                <h3>Typography Scale</h3>
+                <p>A systematic approach to typography creates visual hierarchy and improves readability.</p>
+                
+                <div class="type-examples">
+                    <div class="type-example">
+                        <h1 class="text-4xl">Heading 1 - 36px</h1>
+                        <p class="type-info">Used for main page titles, 150% line height</p>
+                    </div>
+                    <div class="type-example">
+                        <h2 class="text-3xl">Heading 2 - 30px</h2>
+                        <p class="type-info">Section headings, 140% line height</p>
+                    </div>
+                    <div class="type-example">
+                        <h3 class="text-2xl">Heading 3 - 24px</h3>
+                        <p class="type-info">Subsection headings, 135% line height</p>
+                    </div>
+                    <div class="type-example">
+                        <h4 class="text-xl">Heading 4 - 20px</h4>
+                        <p class="type-info">Component headings, 130% line height</p>
+                    </div>
+                    <div class="type-example">
+                        <p class="text-base">Body Text - 16px</p>
+                        <p class="type-info">Regular content, 165% line height for readability</p>
+                    </div>
+                    <div class="type-example">
+                        <p class="text-sm">Small Text - 14px</p>
+                        <p class="type-info">Captions and less important information</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="layout-section">
+            <div class="container">
+                <h3>Responsive Grid & Flexbox Layouts</h3>
+                <p>Modern CSS layout techniques for responsive, flexible designs.</p>
+                
+                <div class="layout-demo">
+                    <h4>CSS Grid Example</h4>
+                    <div class="grid-demo">
+                        <div class="grid-item">1</div>
+                        <div class="grid-item">2</div>
+                        <div class="grid-item">3</div>
+                        <div class="grid-item">4</div>
+                        <div class="grid-item">5</div>
+                        <div class="grid-item">6</div>
+                    </div>
+                    <p class="mt-2"><strong>CSS:</strong> <code>display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;</code></p>
+                </div>
+
+                <div class="layout-demo mt-4">
+                    <h4>Flexbox Example</h4>
+                    <div class="flex-demo">
+                        <div class="flex-item">Auto</div>
+                        <div class="flex-item flex-grow">Grows</div>
+                        <div class="flex-item">Auto</div>
+                    </div>
+                    <p class="mt-2"><strong>CSS:</strong> <code>display: flex; gap: 1rem; align-items: center;</code></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <div class="container">
+                <h3>Interactive States</h3>
+                <p>Hover, focus, and active states provide feedback and improve user experience.</p>
+                
+                <div class="interactive-examples">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                    <button class="btn btn-ghost">Ghost Button</button>
+                    
+                    <div class="interactive-cards">
+                        <div class="interactive-card">
+                            <h4>Hover Card</h4>
+                            <p>This card has hover effects with scale and shadow transitions.</p>
+                        </div>
+                        <div class="interactive-card">
+                            <h4>Focus States</h4>
+                            <p>All interactive elements have clear focus indicators for accessibility.</p>
+                        </div>
+                    </div>
+
+                    <div class="input-demo">
+                        <label for="demo-input">Interactive Input:</label>
+                        <input type="text" id="demo-input" placeholder="Focus me to see the effect">
+                    </div>
+                </div>
+                
+                <div class="interaction-explanation">
+                    <h4>Interactive Features:</h4>
+                    <ul>
+                        <li><strong>Hover:</strong> Color changes, scale transforms, shadow effects</li>
+                        <li><strong>Focus:</strong> Visible focus rings for keyboard navigation</li>
+                        <li><strong>Active:</strong> Button press states with color and scale changes</li>
+                        <li><strong>Transitions:</strong> Smooth 200-300ms transitions for all state changes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="utility-section">
+            <div class="container">
+                <h3>Utility Classes</h3>
+                <p>Small, single-purpose classes for quick styling adjustments.</p>
+                
+                <div class="utility-examples">
+                    <div class="utility-demo">
+                        <h4>Spacing Utilities</h4>
+                        <div class="spacing-example">
+                            <div class="box mt-1">mt-1 (4px top margin)</div>
+                            <div class="box mt-2">mt-2 (8px top margin)</div>
+                            <div class="box mt-4">mt-4 (16px top margin)</div>
+                            <div class="box p-2 bg-light">p-2 (8px padding all sides)</div>
+                        </div>
+                    </div>
+
+                    <div class="utility-demo">
+                        <h4>Text Utilities</h4>
+                        <p class="text-sm">Small text (.text-sm)</p>
+                        <p class="text-base">Base text (.text-base)</p>
+                        <p class="text-lg">Large text (.text-lg)</p>
+                        <p class="text-center">Centered text (.text-center)</p>
+                        <p class="text-bold">Bold text (.text-bold)</p>
+                    </div>
+
+                    <div class="utility-demo">
+                        <h4>Background & Border Utilities</h4>
+                        <div class="box bg-light">.bg-light</div>
+                        <div class="box bg-primary text-white">.bg-primary</div>
+                        <div class="box border">.border</div>
+                        <div class="box rounded">.rounded</div>
+                    </div>
+                </div>
+
+                <div class="utility-code">
+                    <h4>Example Utility Classes:</h4>
+                    <pre><code>/* Spacing */
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.p-2 { padding: 0.5rem; }
+
+/* Typography */
+.text-sm { font-size: 0.875rem; }
+.text-center { text-align: center; }
+
+/* Backgrounds */
+.bg-light { background-color: #f9fafb; }
+.bg-primary { background-color: #3b82f6; }</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; All © right reserved @ 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
